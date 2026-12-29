@@ -1,0 +1,830 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnHub — Plateforme de formation EdDigital</title>
+
+  <!-- Tailwind CSS CDN & Configuration du Design System -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="47e02853cd2afcba===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bleu-nuit': '#14213D',
+        'bleu-action': '#2563EB',
+        'orange-accent': '#FCA311',
+        'fond': '#F8FAFC',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#00174B',
+        'light-secondary': '#14213D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDF0FF',
+        'light-on-secondary-container': '#0D1B36',
+        'light-tertiary': '#FCA311',
+        'light-on-tertiary': '#2A1700',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#472A00',
+        'light-surface': '#F8FAFC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F3',
+        'light-on-surface': '#14213D',
+        'light-on-surface-variant': '#444749',
+        'light-outline': '#747779',
+        'light-outline-variant': '#E0E3E5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Google Fonts : Red Hat Text, Instrument Sans, Red Hat Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Styles personnalisés et animations au défilement -->
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Animation légère au défilement (respecte prefers-reduced-motion) */
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: translateY(0);
+      transition: transform 350ms cubic-bezier(0.2, 0, 0, 1), opacity 350ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .reveal-on-scroll.is-entering {
+      transform: translateY(12px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll,
+      .reveal-on-scroll.is-entering {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
+
+  <!-- =====================================================================
+       1. NAVBAR : Logo EdDigital, Navigation, Connexion / S'inscrire, Mobile
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-light-surface-container border-b border-light-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+
+      <!-- Logo EdDigital LearnHub créé en SVG -->
+      <a href="#accueil" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-md">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+          <rect width="36" height="36" rx="10" fill="#14213D"></rect>
+          <path d="M10 12.5C10 11.1193 11.1193 10 12.5 10H23.5C24.8807 10 26 11.1193 26 12.5V15H15V17.5H23V20.5H15V23H26V23.5C26 24.8807 24.8807 26 23.5 26H12.5C11.1193 26 10 24.8807 10 23.5V12.5Z" fill="#2563EB"></path>
+          <circle cx="24" cy="12" r="3" fill="#FCA311"></circle>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">EdDigital</span>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">LearnHub</span>
+        </div>
+      </a>
+
+      <!-- Liens de navigation (Bureau) -->
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#accueil" class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Accueil</a>
+        <a href="#formations" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Formations</a>
+        <a href="#pourquoi" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">À propos</a>
+        <a href="#contact" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <!-- Boutons d'authentification (Bureau) -->
+      <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+        <button type="button" data-auth-trigger="connexion" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low active:scale-95 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Connexion</span>
+        </button>
+        <button type="button" data-auth-trigger="inscription" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">S&#39;inscrire</span>
+        </button>
+      </div>
+
+      <!-- Bouton Menu Mobile -->
+      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu de navigation" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Déroulant -->
+    <div id="mobile-menu" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface-container px-page-margin py-gutter-lg">
+      <nav aria-label="Navigation mobile" class="flex flex-col gap-gutter-md mb-gutter-lg">
+        <a href="#accueil" class="mobile-nav-link font-body text-title-md text-light-on-surface py-1" data-design-text-token="title-md">Accueil</a>
+        <a href="#formations" class="mobile-nav-link font-body text-title-md text-light-on-surface-variant py-1" data-design-text-token="title-md">Formations</a>
+        <a href="#pourquoi" class="mobile-nav-link font-body text-title-md text-light-on-surface-variant py-1" data-design-text-token="title-md">À propos</a>
+        <a href="#contact" class="mobile-nav-link font-body text-title-md text-light-on-surface-variant py-1" data-design-text-token="title-md">Contact</a>
+      </nav>
+      <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <button type="button" data-auth-trigger="connexion" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg">
+          <span data-design-text-token="label-lg">Connexion</span>
+        </button>
+        <button type="button" data-auth-trigger="inscription" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg">
+          <span data-design-text-token="label-lg">S&#39;inscrire</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- =====================================================================
+         2. HERO SECTION : Titre, description, CTAs, illustration moderne
+         ===================================================================== -->
+    <section id="accueil" class="py-12 md:py-20">
+      <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Colonne Texte -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-body text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-sm">Plateforme d&#39;apprentissage EdDigital</span>
+            </span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Développez vos compétences, construisez votre avenir.</h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Accédez à des formations numériques pratiques, conçues par des experts pour maîtriser la bureautique, le design graphique et les métiers du web à votre rythme.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#formations" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Explorer les formations</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#pourquoi" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3.5 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low active:scale-95 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Découvrir EdDigital</span>
+            </a>
+          </div>
+
+          <!-- Repères de confiance rapides -->
+          <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">verified</span>
+              <span class="font-body text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Certificats reconnus</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-tertiary" aria-hidden="true">schedule</span>
+              <span class="font-body text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Apprentissage flexible</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne Illustration Moderne -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-xl overflow-hidden bg-light-surface-container border border-light-outline-variant shadow-sm p-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_JAH8TG6edbVm3RH_8GO382cxAMZ7xrZSz1QF8NcwLV_iRLy5VbK27AG2ijfs_6Ghbhb4xpUBGseZhGt_bw2-pjVH_8t0FlvaY4sKVo-4wNRLKLa9aW_-ALoV2wS0GNjM3gcqbyQQNoYMfozK42Z5KB62fIYH4xg8jcXXhlTEAmSFYPm2aLarWoDYMaxPTlQbEX7SdMnTRsvh9veH6hbUsNGcUKZ9JetYGujopoyrIqOFkEvQkWaM" alt="Étudiants noirs et métis utilisant des ordinateurs portables et tablettes numériques sur LearnHub" class="w-full aspect-[4/3] object-cover rounded-lg" data-stitch-original-src="b66cdf4fe1a39025===../../images/hero_students.jpg">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. FORMATIONS POPULAIRES : 4 cartes avec prix en FCFA et durée
+         ===================================================================== -->
+    <section id="formations" class="py-16 bg-light-surface-container-low border-y border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-12 reveal-on-scroll">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Formations populaires
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Des programmes ciblés et opérationnels pour acquérir des compétences immédiatement applicables en entreprise.
+            </p>
+          </div>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">
+            20 parcours disponibles
+          </span>
+        </div>
+
+        <!-- Grille des 4 cartes de formation -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+
+          <!-- Carte 1 : Digital Literacy -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full shadow-sm hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+            <div class="aspect-video bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAm4LPzn9MG1Dec99-Q_0XaHGZbuTp5O3-yxUX7IwAqd25TZWpNsfptMX_K6HOD_Kq7R6dgEn2ZEBT--nxc-Mn_89Ht_jGFF7PJVDZgj28YVlFrlxjIr2TCGKd0VHl4U-TKZkjPeRVmH4wKU955Ebt69p0pHo5px4-CQn5Y8lWF5Hrv7OZk5LGVFR3svZXZUKcdDNnn-LvF0hexk7ey96_TEZHLb2z3widzceJoDQwQq85THVA3klodOMSZfC18PejmXA" alt="Illustration de la formation Digital Literacy" class="w-full h-full object-cover" data-stitch-original-src="3574fa6a9a37b7e1===../../images/course_digital_literacy.jpg">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm" data-design-text-token="label-sm">Essentiel</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 semaines</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface pt-1" data-design-text-token="title-lg">Digital Literacy</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Maîtrisez l&#39;environnement informatique, le cloud collaboratif et les bonnes pratiques de sécurité numérique.
+                </p>
+              </header>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant mt-auto">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tarif</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">25 000 FCFA</span>
+              </div>
+              <footer>
+                <button type="button" data-course-title="Digital Literacy" data-course-duration="4 semaines" data-course-price="25 000 FCFA" data-course-desc="Maîtrisez l&#39;environnement informatique, la gestion de fichiers cloud, la navigation sécurisée et les outils de collaboration à distance." class="course-detail-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Voir la formation</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Carte 2 : Bureautique -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full shadow-sm hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+            <div class="aspect-video bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlNa-g6ZMC9V9FNsJLD5KnGRFDX94gR78mAZKNnzA7zRrcMSXYHuXk_itSIoKEfWbmqzbQCqUluMn-170Iq6vHMLtsArlxU0lSZzZpSWwejDSdd8r2i6QXYuy95z-ZiZtv5DinhkiliaOKO2U-3vm7Jg7I5Kg9kcGPlCvEgVqxSwmtkvm0NFqJeid_CmmPrIbYAn3FITIxv4V09ax0tMO4cy-unzA2D77vPBXvOaf5KKPBcEK8LtpOUiD14Nc" alt="Illustration de la formation Bureautique" class="w-full h-full object-cover" data-stitch-original-src="3576340101273cf3===../../images/course_bureautique.jpg">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-body text-label-sm" data-design-text-token="label-sm">Populaire</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">6 semaines</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface pt-1" data-design-text-token="title-lg">Bureautique</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Créez des documents structurés, automatisez vos tableaux Excel et concevez des présentations percutantes.
+                </p>
+              </header>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant mt-auto">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tarif</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">40 000 FCFA</span>
+              </div>
+              <footer>
+                <button type="button" data-course-title="Bureautique Professionnelle" data-course-duration="6 semaines" data-course-price="35 000 FCFA" data-course-desc="Devenez autonome sur Word, Excel (tableaux croisés dynamiques, formules avancées) et PowerPoint pour gagner en productivité au quotidien." class="course-detail-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Voir la formation</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Carte 3 : Infographie -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full shadow-sm hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+            <div class="aspect-video bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU6QSWudP_RcBQVyJjwoa0n4UhIQGWCiUOhsT5tR_kUijGkOzXr7IzRZUgGazS-XMxiD87hyuDp01CijkqBvS_DwmagZCvQVBhH6FYHfcbF2r3iivLRDaNiAGwSmW4W7FomhkJanVd5o5V8BanQvQ6IeW73INVk1aBS55bn22DdYE_0E7UoFdUHCKgw3DA2jk7QUDXWjYZQCZFgeEvqLjLjAbAzCRtztfKh5NuF51VxdZmVgsF21Z-K51M2Q" alt="Illustration de la formation Infographie" class="w-full h-full object-cover" data-stitch-original-src="1e4459f8168bee6b===../../images/course_infographie.jpg">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-body text-label-sm" data-design-text-token="label-sm">Créatif</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">8 semaines</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface pt-1" data-design-text-token="title-lg">Infographie</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Apprenez la retouche photo, le design vectoriel et la création d&#39;identités visuelles professionnelles.
+                </p>
+              </header>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant mt-auto">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tarif</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">60 000 FCFA</span>
+              </div>
+              <footer>
+                <button type="button" data-course-title="Infographie &amp; Design Visuel" data-course-duration="8 semaines" data-course-price="50 000 FCFA" data-course-desc="Réalisez des affiches, logos, supports réseaux sociaux et chartes graphiques complètes avec des ateliers guidés pas à pas." class="course-detail-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Voir la formation</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Carte 4 : Développement Web -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full shadow-sm hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+            <div class="aspect-video bg-light-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQeU2neoHv2P9q1LqD1TZktMFpU0Ac2PUe7P8s_QP7A6qtubc5JgMjXLeoiJf5QyaetZgznrUdKpa1c0jCvknIF7fHyqJqcblGJNOtXt3djpLP8iB2fgTvOwnbDUdBKjZPBWfAKtWLgYG26-KBPeIMLqziFdb9TrcBPcosG19jdm0vDV0K1lximXU3UFjfKhslku66tv3oTI9klev-Qmrt5xco1Te7IsQtRyaBZiMD6-qWR7zpseGySA" alt="Illustration de la formation Développement Web" class="w-full h-full object-cover" data-stitch-original-src="00c7ad045a443337===../../images/course_dev_web.jpg">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm" data-design-text-token="label-sm">Certifiant</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">10 semaines</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface pt-1" data-design-text-token="title-lg">Développement Web</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Concevez des sites web modernes et responsives avec HTML5, CSS3 et JavaScript à travers des projets concrets.
+                </p>
+              </header>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant mt-auto">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tarif</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">75 000 FCFA</span>
+              </div>
+              <footer>
+                <button type="button" data-course-title="Développement Web Moderne" data-course-duration="10 semaines" data-course-price="65 000 FCFA" data-course-desc="Passez de zéro à la mise en ligne d&#39;applications web responsives avec HTML5 sémantique, CSS3 moderne et JavaScript interactif." class="course-detail-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Voir la formation</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. POURQUOI EDDIGITAL : 4 piliers pédagogiques
+         ===================================================================== -->
+    <section id="pourquoi" class="py-16 md:py-20">
+      <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Introduction éditoriale à gauche -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md reveal-on-scroll">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            Pourquoi choisir EdDigital ?
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Nous combinons exigence pédagogique, projets réels et suivi humain pour transformer chaque heure d&#39;apprentissage en compétence durable.
+          </p>
+          <div class="pt-gutter-sm">
+            <a href="#cta" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline">
+              <span data-design-text-token="label-lg">Commencer votre parcours</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Grille 2x2 des 4 piliers à droite -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">school</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Formateurs qualifiés</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Des praticiens en activité qui partagent leurs méthodes de terrain et leurs retours d&#39;expérience.
+              </p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="w-11 h-11 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Apprentissage pratique</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                80 % d&#39;exercices guidés et de cas réels pour constituer un portfolio dès la première semaine.
+              </p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">devices</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Formations accessibles</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Tarifs adaptés en FCFA et modules consultables sur ordinateur comme sur mobile, partout.
+              </p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="w-11 h-11 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Accompagnement personnalisé</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Sessions de questions-réponses et suivi individuel pour ne jamais rester bloqué sur une notion.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. STATISTIQUES & TÉMOIGNAGES D'APPRENANTS
+         ===================================================================== -->
+    <section id="statistiques" class="py-16 bg-light-secondary text-light-on-secondary">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-16">
+
+        <!-- Compteurs clés -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg pb-12 border-b border-white/15 reveal-on-scroll">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile md:text-display-lg text-orange-accent tabular-nums" data-design-text-token="display-lg">2 450+</span>
+            <span class="font-body text-title-md text-light-on-secondary" data-design-text-token="title-md">Apprenants formés</span>
+            <span class="font-body text-body-md text-white/75" data-design-text-token="body-md">Étudiants, entrepreneurs et professionnels en reconversion.</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile md:text-display-lg text-orange-accent tabular-nums" data-design-text-token="display-lg">20</span>
+            <span class="font-body text-title-md text-light-on-secondary" data-design-text-token="title-md">Formations spécialisées</span>
+            <span class="font-body text-body-md text-white/75" data-design-text-token="body-md">Parcours structurés du niveau débutant au niveau avancé.</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile md:text-display-lg text-orange-accent tabular-nums" data-design-text-token="display-lg">18</span>
+            <span class="font-body text-title-md text-light-on-secondary" data-design-text-token="title-md">Formateurs experts</span>
+            <span class="font-body text-body-md text-white/75" data-design-text-token="body-md">Mentors dédiés à la réussite pratique de chaque cohorte.</span>
+          </div>
+        </div>
+
+        <!-- Témoignages d'apprenants -->
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs reveal-on-scroll">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-secondary text-balance" data-design-text-token="headline-lg">
+              Ce que disent nos apprenants
+            </h2>
+            <p class="font-body text-body-md text-white/80" data-design-text-token="body-md">
+              Des parcours concrets qui ont accéléré leur insertion professionnelle.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Témoignage 1 -->
+            <article class="reveal-on-scroll bg-light-surface-container text-light-on-surface rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                « La formation Bureautique m&#39;a permis d&#39;automatiser mes suivis financiers sur Excel. J&#39;ai décroché mon poste d&#39;assistante de gestion deux semaines après la certification. »
+              </p>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCS9pYHVfEWYgfFDMPkq0WkuLEpwL3PuPtgRVD0qgHEdmZxBvedT2Io7eaPUCKgThN5vTRwlxmKdjzxXLFBTpn4IgXJyKbJXrWe-a7Kymm4QVF9AKHdni8ZWMJD8BUF_wesluG-Dg443IFXsKNzGkNpGTyJt2neGTB9vgSYx8eA5r9wtqW5bFiqeCkJdgfliii2xqzekgkkFBftYyKKUtw_jyyWAe5iCQ4QdYiC_BIrpJhBl4aw8ejPbA" alt="Portrait d&#39;Aminata Diallo" class="w-11 h-11 rounded-full object-cover shrink-0" data-stitch-original-src="6478b93839794f2a===../../images/avatar_aminata.jpg">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Aminata Diallo</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Assistante de gestion • Dakar</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Témoignage 2 -->
+            <article class="reveal-on-scroll bg-light-surface-container text-light-on-surface rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                « Les formateurs prennent vraiment le temps de corriger nos maquettes. Grâce au module Infographie, je réalise aujourd&#39;hui les visuels de trois PME locales. »
+              </p>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV7Ebr0K1IHrGHkc-cXwNLkFCl25ssIO3-O-raAEnN7RxDk_HtH79LP3rg1qq2ex7gsQqlRnLPl5byr_Ecxn6sfjCC6NwyB4aEybs4vvpfWwOEpQS5N-KrvieweqynKKZM13mcXdomb_fUkSFHA1XUANO_FLh1c2ogXozblR1gMXteGD0L9AyXXvzCzZMCJcaXr6N_OzWJCOsCMtaSZepV03LkpvslffBaNSSr76LInPwYhimDpA" alt="Portrait de Koffi Mensah" class="w-11 h-11 rounded-full object-cover shrink-0" data-stitch-original-src="59ea3a709028b954===../../images/avatar_koffi.jpg">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Koffi Mensah</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Graphiste freelance • Abidjan</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Témoignage 3 -->
+            <article class="reveal-on-scroll bg-light-surface-container text-light-on-surface rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                « J&#39;avais peur de coder, mais le parcours Développement Web est tellement progressif que j&#39;ai publié mon premier site portfolio en moins de deux mois. »
+              </p>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDe4E7fygKCpJVqLmYBGnyAPkNmBPKqv7DvSCK64rdRj2-11o1hLsl5K323dzZQ8NVIzSGmrf3Qz2SP7K88yiUUGOvCgWTJlreIC7O_U_BLMOe3DW_il4imhDVNltgi3K3XwSWw8v0m5AgP2qWzzG5hC4a2dQo5Wqt_IHOOOYUJM8gsDNTcygiHKBCcFNlotaJgpyQ6DuMZDYogF3Xz0bPS9BCxEoLu43_WSDbGB2Zot9OQJbpH" alt="Portrait de Maya Traoré" class="w-11 h-11 rounded-full object-cover shrink-0" data-stitch-original-src="bfd2b2c24b8d236d===../../images/avatar_maya.jpg">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Maya Traoré</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Intégratrice web • Lomé</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SECTION CTA : Invitation à rejoindre EdDigital
+         ===================================================================== -->
+    <section id="cta" class="py-16 md:py-20">
+      <div class="max-w-[1200px] mx-auto px-page-margin">
+        <div class="reveal-on-scroll bg-light-surface-container border border-light-outline-variant rounded-xl p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl shadow-sm">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Prêt à passer au niveau supérieur avec EdDigital ?
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Rejoignez LearnHub dès aujourd&#39;hui et accédez à nos 20 formations pratiques pour transformer vos ambitions numériques en résultats concrets.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <button type="button" data-auth-trigger="inscription" data-component-id="button-accent" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-tertiary text-light-on-tertiary font-body text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Rejoindre EdDigital</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER COMPLET : Liens, Contact et Réseaux sociaux
+       ===================================================================== -->
+  <footer id="contact" class="bg-light-secondary text-light-on-secondary pt-16 pb-10">
+    <div class="max-w-[1200px] mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-white/15">
+
+        <!-- Marque & Résumé -->
+        <div class="md:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#2563EB"></rect>
+              <path d="M10 12.5C10 11.1193 11.1193 10 12.5 10H23.5C24.8807 10 26 11.1193 26 12.5V15H15V17.5H23V20.5H15V23H26V23.5C26 24.8807 24.8807 26 23.5 26H12.5C11.1193 26 10 24.8807 10 23.5V12.5Z" fill="#FFFFFF"></path>
+              <circle cx="24" cy="12" r="3" fill="#FCA311"></circle>
+            </svg>
+            <span class="font-headline text-title-lg text-light-on-secondary" data-design-text-token="title-lg">EdDigital LearnHub</span>
+          </div>
+          <p class="font-body text-body-md text-white/75 max-w-xs text-pretty" data-design-text-token="body-md">
+            La plateforme d&#39;apprentissage numérique dédiée à l&#39;acquisition de compétences concrètes et certifiantes.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-secondary mb-1" data-design-text-token="title-md">Navigation</h3>
+          <a href="#accueil" class="font-body text-body-md text-white/75 hover:text-light-on-secondary transition-colors" data-design-text-token="body-md">Accueil</a>
+          <a href="#formations" class="font-body text-body-md text-white/75 hover:text-light-on-secondary transition-colors" data-design-text-token="body-md">Formations</a>
+          <a href="#pourquoi" class="font-body text-body-md text-white/75 hover:text-light-on-secondary transition-colors" data-design-text-token="body-md">À propos</a>
+          <a href="#statistiques" class="font-body text-body-md text-white/75 hover:text-light-on-secondary transition-colors" data-design-text-token="body-md">Témoignages</a>
+        </div>
+
+        <!-- Formations -->
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-secondary mb-1" data-design-text-token="title-md">Formations clés</h3>
+          <a href="#formations" class="font-body text-body-md text-white/75 hover:text-light-on-secondary transition-colors" data-design-text-token="body-md">Digital Literacy</a>
+          <a href="#formations" class="font-body text-body-md text-white/75 hover:text-light-on-secondary transition-colors" data-design-text-token="body-md">Bureautique Professionnelle</a>
+          <a href="#formations" class="font-body text-body-md text-white/75 hover:text-light-on-secondary transition-colors" data-design-text-token="body-md">Infographie &amp; Design</a>
+          <a href="#formations" class="font-body text-body-md text-white/75 hover:text-light-on-secondary transition-colors" data-design-text-token="body-md">Développement Web</a>
+        </div>
+
+        <!-- Contact & Réseaux sociaux -->
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-secondary mb-1" data-design-text-token="title-md">Contact</h3>
+          <p class="font-body text-body-md text-white/75" data-design-text-token="body-md">contact@eddigital-learnhub.com</p>
+          <p class="font-body text-body-md text-white/75" data-design-text-token="body-md">+221 33 800 45 10</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+            <a href="#contact" aria-label="LinkedIn EdDigital" class="w-9 h-9 rounded-md bg-white/10 hover:bg-light-primary flex items-center justify-center transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            </a>
+            <a href="#contact" aria-label="Facebook EdDigital" class="w-9 h-9 rounded-md bg-white/10 hover:bg-light-primary flex items-center justify-center transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+            </a>
+            <a href="#contact" aria-label="YouTube EdDigital" class="w-9 h-9 rounded-md bg-white/10 hover:bg-light-primary flex items-center justify-center transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-label-sm text-white/65" data-design-text-token="label-sm">
+          © 2026 EdDigital LearnHub. Tous droits réservés.
+        </p>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#contact" class="font-body text-label-sm text-white/65 hover:text-light-on-secondary" data-design-text-token="label-sm">Confidentialité</a>
+          <a href="#contact" class="font-body text-label-sm text-white/65 hover:text-light-on-secondary" data-design-text-token="label-sm">Conditions d&#39;utilisation</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALE INTERACTIVE (Détails formation / Connexion / Inscription)
+       ===================================================================== -->
+  <div id="learnhub-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-light-secondary/60">
+    <div class="bg-light-surface-container border border-light-outline-variant rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Titre</h3>
+        <button id="modal-close" type="button" aria-label="Fermer la fenêtre" class="w-9 h-9 rounded-md border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="modal-body" class="flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT VANILLA : Menu mobile, Modales interactives & Scroll Reveal
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Menu mobile responsive
+      const menuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+
+      if (menuToggle && mobileMenu && menuIcon) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = !mobileMenu.hidden;
+          mobileMenu.hidden = isOpen;
+          menuToggle.setAttribute('aria-expanded', String(!isOpen));
+          menuIcon.textContent = isOpen ? 'menu' : 'close';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.hidden = true;
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      // 2. Animations légères au défilement via IntersectionObserver
+      const revealItems = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window && revealItems.length > 0) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('is-entering');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealItems.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight) {
+            el.classList.add('is-entering');
+            observer.observe(el);
+          }
+        });
+      }
+
+      // 3. Modale interactive pour les formations et Connexion / S'inscrire
+      const modal = document.getElementById('learnhub-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalClose = document.getElementById('modal-close');
+
+      const closeModal = () => {
+        if (modal) modal.hidden = true;
+      };
+
+      const openCourseModal = (btn) => {
+        const title = btn.dataset.courseTitle || 'Formation';
+        const duration = btn.dataset.courseDuration || '';
+        const price = btn.dataset.coursePrice || '';
+        const desc = btn.dataset.courseDesc || '';
+
+        modalTitle.textContent = title;
+        modalBody.innerHTML = `
+          <div class="flex items-center justify-between bg-light-surface-container-low rounded-md p-gutter-md">
+            <span class="font-body text-label-lg text-light-on-surface-variant">Durée : ${duration}</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums">${price}</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">${desc}</p>
+          <button type="button" id="enroll-confirm-btn" class="w-full py-3 px-gutter-md rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90">
+            S'inscrire à cette formation
+          </button>
+        `;
+        modal.hidden = false;
+
+        const enrollBtn = document.getElementById('enroll-confirm-btn');
+        if (enrollBtn) {
+          enrollBtn.addEventListener('click', () => {
+            openAuthModal('inscription', title);
+          });
+        }
+      };
+
+      const openAuthModal = (mode, preselectedCourse = '') => {
+        const isSignup = mode === 'inscription';
+        modalTitle.textContent = isSignup ? 'Créer un compte LearnHub' : 'Connexion à LearnHub';
+        modalBody.innerHTML = `
+          <form id="auth-form" class="flex flex-col gap-gutter-md">
+            ${preselectedCourse ? `<p class="font-body text-label-lg text-light-primary">Formation sélectionnée : ${preselectedCourse}</p>` : ''}
+            ${isSignup ? `
+              <div class="flex flex-col gap-1">
+                <label for="auth-name" class="font-body text-label-lg text-light-on-surface">Nom complet</label>
+                <input id="auth-name" type="text" required placeholder="Ex. Aminata Diallo" class="rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md" />
+              </div>
+            ` : ''}
+            <div class="flex flex-col gap-1">
+              <label for="auth-email" class="font-body text-label-lg text-light-on-surface">Adresse e-mail</label>
+              <input id="auth-email" type="email" required placeholder="nom@exemple.com" class="rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="auth-pass" class="font-body text-label-lg text-light-on-surface">Mot de passe</label>
+              <input id="auth-pass" type="password" required placeholder="••••••••" class="rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md" />
+            </div>
+            <button type="submit" class="w-full py-3 px-gutter-md rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90">
+              ${isSignup ? 'Finaliser mon inscription' : 'Se connecter'}
+            </button>
+          </form>
+        `;
+        modal.hidden = false;
+
+        const authForm = document.getElementById('auth-form');
+        if (authForm) {
+          authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            modalBody.innerHTML = `
+              <div class="flex flex-col items-center text-center gap-gutter-sm py-gutter-md">
+                <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">check_circle</span>
+                <p class="font-headline text-title-lg text-light-on-surface">${isSignup ? 'Bienvenue sur EdDigital LearnHub !' : 'Connexion réussie !'}</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Votre espace d'apprentissage est prêt.</p>
+              </div>
+            `;
+          });
+        }
+      };
+
+      document.querySelectorAll('.course-detail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openCourseModal(btn));
+      });
+
+      document.querySelectorAll('[data-auth-trigger]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (mobileMenu) mobileMenu.hidden = true;
+          openAuthModal(btn.dataset.authTrigger);
+        });
+      });
+
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+    });
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

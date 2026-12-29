@@ -1,0 +1,6 @@
+{
+  "name": "EdDigital LearnHub",
+  "description": "Plateforme de formation EdDigital pour développer vos compétences numériques pratiques : bureautique, infographie, digital literacy et développement web.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
